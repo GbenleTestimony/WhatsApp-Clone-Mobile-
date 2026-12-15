@@ -3,10 +3,10 @@ import { Button, Pressable, StyleSheet, Text, View } from "react-native";
 // import {Button} from "react",
 export default function Index() {
   function routeChats() {
-    router.push("/(tabs)/calls");
+    router.push("/calls");
   }
   function routeHome() {
-    router.push("/(tabs)/chats");
+    router.push("/chats");
   }
   return (
     <View style={styles.container}>
