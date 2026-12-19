@@ -1,20 +1,21 @@
 import { router } from "expo-router";
-import { Button, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 // import {Button} from "react",
 export default function Index() {
-  function routeChats() {
-    router.push("/calls");
-  }
+  // function routeChats() {
+  //   router.push("/calls");
+  // }
   function routeHome() {
     router.push("/chats");
   }
   return (
     <View style={styles.container}>
-      <Text>Index Page</Text>
+      {/* <Text>Index Page</Text> */}
+      <Image source={require("@/assets/images/demo-app-logo.png")} />
       <Pressable style={styles.pressable} onPress={routeHome}>
-        <Text>TO Tabs</Text>
+        <Text style={styles.buttonText}>Continue</Text>
       </Pressable>
-      <Button title="hello" onPress={routeChats} />
+      {/* <Button title="Continue" style={styles.button} onPress={routeChats} /> */}
     </View>
   );
 }
@@ -27,11 +28,19 @@ const styles = StyleSheet.create({
   },
   pressable: {
     display: "flex",
-    width: 100,
-    height: 35,
-    backgroundColor: "pink",
+    width: 150,
+    height: 40,
+    backgroundColor: "black",
     justifyContent: "center",
     alignItems: "center",
     margin: 10,
+    borderRadius: 10,
+    position: "fixed",
+  },
+  // button: {
+  //   border,
+  // },
+  buttonText: {
+    color: "white",
   },
 });
