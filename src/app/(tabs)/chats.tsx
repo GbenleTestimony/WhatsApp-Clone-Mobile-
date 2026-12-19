@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+// import {motion} from ""
 export default function Chats() {
   return (
     <>
