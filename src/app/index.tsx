@@ -6,7 +6,7 @@ export default function Index() {
   //   router.push("/calls");
   // }
   function routeHome() {
-    router.push("/chats");
+    router.replace("/chats");
   }
   return (
     <View style={styles.container}>
