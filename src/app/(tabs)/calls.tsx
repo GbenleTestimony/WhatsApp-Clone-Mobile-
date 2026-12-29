@@ -1,10 +1,13 @@
+import ScrollContainer from "@/components/scrollcontainer";
 import { StyleSheet, Text, View } from "react-native";
 export default function Calls() {
   return (
     <>
-      <View>
-        <Text>Hello, Calls here</Text>
-      </View>
+      <ScrollContainer>
+        <View>
+          <Text>Hello</Text>
+        </View>
+      </ScrollContainer>
     </>
   );
 }

@@ -14,7 +14,6 @@ export default function TabLayout() {
           headerShown: true,
           headerStyle: {
             backgroundColor: "white",
-            height: 100,
           },
           headerTitleAlign: "center",
           headerTitleStyle: {
