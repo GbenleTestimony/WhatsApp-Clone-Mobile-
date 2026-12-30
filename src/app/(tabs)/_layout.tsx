@@ -1,5 +1,11 @@
-import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import {
+  ClipboardPen,
+  House,
+  Phone,
+  Settings,
+  UsersPlus,
+} from "lucide-react-native";
 
 export default function TabLayout() {
   return (
@@ -22,10 +28,10 @@ export default function TabLayout() {
           },
           title: "Chats",
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? "home" : "home-outline"}
+            <House
+              color={color}
               size={size}
-              color={color as string}
+              strokeWidth={focused ? 2.5 : 1.75}
             />
           ),
         }}
@@ -38,17 +44,49 @@ export default function TabLayout() {
           headerTitleAlign: "center",
           headerTitleStyle: { fontSize: 30, color: "white" },
           tabBarIcon: ({ color, size, focused }) => {
-            <Ionicons
-              name={focused ? "home" : "home-outline"}
+            <ClipboardPen
+              color={color}
               size={size}
-              color={color as string}
+              strokeWidth={focused ? 2.5 : 1.75}
             />;
           },
         }}
       />
-      <Tabs.Screen name="communities" options={{ title: "Communities" }} />
-      <Tabs.Screen name="calls" options={{ title: "Calls" }} />
-      <Tabs.Screen name="[id]" options={{ title: "You" }} />
+      <Tabs.Screen
+        name="communities"
+        options={{
+          title: "Communities",
+          tabBarIcon: ({ size, color, focused }) => {
+            <UsersPlus
+              color={color}
+              size={size}
+              strokeWidth={focused ? 2.5 : 1.75}
+            />;
+          },
+        }}
+      />
+      <Tabs.Screen
+        name="calls"
+        options={{
+          title: "Calls",
+          tabBarIcon: ({ color, size, focused }) => {
+            <Phone size={size} color={color} strilw />;
+          },
+        }}
+      />
+      <Tabs.Screen
+        name="[id]"
+        options={{
+          title: "You",
+          tabBarIcon: ({ color, size, focused }) => {
+            <Settings
+              color={color}
+              size={size}
+              strokeWidth={focused ? 2.5 : 1.75}
+            />;
+          },
+        }}
+      />
     </Tabs>
   );
 }

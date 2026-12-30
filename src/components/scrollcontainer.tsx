@@ -27,3 +27,4 @@ export default function ScrollContainer({ children }: { children: ReactNode }) {
     </ScrollView>
   );
 }
+//scroll container should take in a id to know what specific things to getback from an api call

@@ -18,3 +18,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 });
+//pass ids to the scrollcontainer consumers to keep call to api's on a refresh efficient.
