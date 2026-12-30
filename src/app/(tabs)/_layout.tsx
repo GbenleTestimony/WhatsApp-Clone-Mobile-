@@ -11,21 +11,23 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerTitleStyle: { alignItems: "center", textAlign: "center" },
+        headerTitleStyle: {
+          alignItems: "center",
+          textAlign: "center",
+          fontSize: 30,
+          color: "white",
+        },
       }}
     >
       <Tabs.Screen
         name="chats"
         options={{
-          headerShown: true,
+          // headerShown: true,
           headerStyle: {
-            backgroundColor: "white",
+            backgroundColor: "black",
           },
           headerTitleAlign: "center",
-          headerTitleStyle: {
-            fontSize: 30,
-            color: "black",
-          },
+
           title: "Chats",
           tabBarIcon: ({ color, size, focused }) => (
             <House
@@ -39,52 +41,56 @@ export default function TabLayout() {
       <Tabs.Screen
         name="updates"
         options={{
-          title: "Updates",
+          title: "Notes",
           headerStyle: { backgroundColor: "black" },
           headerTitleAlign: "center",
-          headerTitleStyle: { fontSize: 30, color: "white" },
-          tabBarIcon: ({ color, size, focused }) => {
+
+          tabBarIcon: ({ color, size, focused }) => (
             <ClipboardPen
               color={color}
               size={size}
               strokeWidth={focused ? 2.5 : 1.75}
-            />;
-          },
+            />
+          ),
         }}
       />
       <Tabs.Screen
         name="communities"
         options={{
-          title: "Communities",
-          tabBarIcon: ({ size, color, focused }) => {
+          title: "Friends",
+          tabBarIcon: ({ size, color, focused }) => (
             <UsersPlus
               color={color}
               size={size}
               strokeWidth={focused ? 2.5 : 1.75}
-            />;
-          },
+            />
+          ),
         }}
       />
       <Tabs.Screen
         name="calls"
         options={{
           title: "Calls",
-          tabBarIcon: ({ color, size, focused }) => {
-            <Phone size={size} color={color} strilw />;
-          },
+          tabBarIcon: ({ color, size, focused }) => (
+            <Phone
+              size={size}
+              color={color}
+              strokeWidth={focused ? 2.5 : 1.75}
+            />
+          ),
         }}
       />
       <Tabs.Screen
         name="[id]"
         options={{
-          title: "You",
-          tabBarIcon: ({ color, size, focused }) => {
+          title: "Settings",
+          tabBarIcon: ({ color, size, focused }) => (
             <Settings
               color={color}
               size={size}
               strokeWidth={focused ? 2.5 : 1.75}
-            />;
-          },
+            />
+          ),
         }}
       />
     </Tabs>
