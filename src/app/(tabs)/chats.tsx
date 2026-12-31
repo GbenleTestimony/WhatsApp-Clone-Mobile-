@@ -38,7 +38,7 @@ export default function Chats() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "green",
+    backgroundColor: "white",
   },
   listview: {
     backgroundColor: "red",

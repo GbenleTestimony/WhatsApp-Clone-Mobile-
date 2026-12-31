@@ -6,6 +6,7 @@ import {
   Settings,
   UsersPlus,
 } from "lucide-react-native";
+import { Pressable, PressableProps } from "react-native";
 
 export default function TabLayout() {
   return (
@@ -15,20 +16,22 @@ export default function TabLayout() {
           alignItems: "center",
           textAlign: "center",
           fontSize: 30,
-          color: "white",
+          color: "#0a7ea4",
         },
+        headerStyle: { backgroundColor: "white" },
+        headerTitleAlign: "center",
+        tabBarButton: ({ ref, ...props }) => (
+          <Pressable
+            {...(props as PressableProps)}
+            android_ripple={{ color: "transparent" }}
+          />
+        ),
       }}
     >
       <Tabs.Screen
         name="chats"
         options={{
-          // headerShown: true,
-          headerStyle: {
-            backgroundColor: "black",
-          },
-          headerTitleAlign: "center",
-
-          title: "Chats",
+          title: "Home",
           tabBarIcon: ({ color, size, focused }) => (
             <House
               color={color}
@@ -42,9 +45,7 @@ export default function TabLayout() {
         name="updates"
         options={{
           title: "Notes",
-          headerStyle: { backgroundColor: "black" },
           headerTitleAlign: "center",
-
           tabBarIcon: ({ color, size, focused }) => (
             <ClipboardPen
               color={color}
