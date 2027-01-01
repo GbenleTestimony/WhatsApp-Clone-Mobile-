@@ -1,8 +1,9 @@
 import axios, { AxiosInstance } from "axios";
+import { getkvstore } from "../valuestorage/kvstorage";
 
 const api: AxiosInstance = axios.create({
-  baseURL: "~", // Replace with your API base URL
-  timeout: 10000, // Set a timeout for requests (in milliseconds)
+  baseURL: "",
+  timeout: 10000, // milliseconds
   headers: {
     "Content-Type": "application/json",
     // Add any other default headers here
@@ -12,8 +13,8 @@ const api: AxiosInstance = axios.create({
 // Request interceptor to add authorization token or other headers
 api.interceptors.request.use(
   (config) => {
-    // Example: Add an authorization token if available
-    const token = localStorage.getItem("authToken");
+    // const token = localStorage.getItem("authToken");
+    const token = getkvstore({ key: "AUTH_TOKEN" });
     if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }

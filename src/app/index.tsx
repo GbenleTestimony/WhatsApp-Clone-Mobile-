@@ -1,22 +1,28 @@
 import { router } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { StyleSheet } from "react-native";
+import LoginPage from "./(auth)/login";
+import Chats from "./(tabs)/chats";
 // import {Button} from "react",
+
 export default function Index() {
-  // function routeChats() {
-  //   router.push("/calls");
-  // }
+  function routeAuth() {
+    router.push("/login");
+  }
   function routeHome() {
     router.replace("/chats");
   }
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   return (
-    <View style={styles.container}>
-      {/* <Text>Index Page</Text> */}
-      <Image source={require("@/assets/images/demo-app-logo.png")} />
-      <Pressable style={styles.pressable} onPress={routeHome}>
-        <Text style={styles.buttonText}>Continue</Text>
-      </Pressable>
-      {/* <Button title="Continue" style={styles.button} onPress={routeChats} /> */}
-    </View>
+    // <View style={styles.container}>
+    //   {/* <Text>Index Page</Text> */}
+    //   <Image source={require("@/assets/images/demo-app-logo.png")} />
+    //   <Pressable style={styles.pressable} onPress={routeHome}>
+    //     <Text style={styles.buttonText}>Continue</Text>
+    //   </Pressable>
+    //   {/* <Button title="Continue" style={styles.button} onPress={routeChats} /> */}
+    // </View>
+    isLoggedIn ? <Chats /> : <LoginPage />
   );
 }
 
@@ -44,3 +50,5 @@ const styles = StyleSheet.create({
     color: "white",
   },
 });
+// This page should be a load up animation that redirects based on user login in status
+// If the user is signed in, proceed to login in user to tabs page, else, to a tab page that displays optins for signup and signin
